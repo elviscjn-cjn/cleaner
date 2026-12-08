@@ -31,11 +31,11 @@ cleaner è un task manager leggero per Windows scritto in C# e WPF. Oltre a visu
 
 | Finestra principale (Scuro) | Finestra principale (Chiaro) |
 | :---: | :---: |
-| ![Finestra principale scuro](images/main-dark.png) | ![Finestra principale chiaro](images/main-light.png) |
+| ![Finestra principale scuro](images/main-it.png) | ![Finestra principale chiaro](images/main-light-it.png) |
 
-| Interfaccia in inglese | Finestra di alimentazione e pulizia | Menu rapido della barra di sistema |
-| :---: | :---: | :---: |
-| ![Interfaccia in inglese](images/main-en.png) | ![Finestra di alimentazione](images/power-dialog.png) | ![Menu della barra di sistema](images/tray-menu.png) |
+| Finestra di alimentazione e pulizia | Menu rapido della barra di sistema |
+| :---: | :---: |
+| ![Finestra di alimentazione](images/power-dialog-it.png) | ![Menu della barra di sistema](images/tray-menu-it.png) |
 
 ## Funzionalità
 
@@ -48,7 +48,7 @@ cleaner è un task manager leggero per Windows scritto in C# e WPF. Oltre a visu
   - Whitelist, lista di conservazione profonda e protezione centrale di sistema supportano i caratteri jolly `*` e `?`, l'attivazione/disattivazione per singola voce, l'importazione sfogliando file `.exe`, la modifica con doppio clic, l'eliminazione multipla e il ripristino dei valori predefiniti, con sincronizzazione in tempo reale nei file `.txt` della stessa cartella.
   - 11 processi critici di sistema anti-BSOD (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm` e `cleaner` stesso) sono bloccati in modo permanente da una protezione a livello kernel e non vengono mai terminati in nessuna modalità.
 - **Area di notifica, scorciatoie globali e menu del desktop**: supporta la riduzione nella barra di sistema alla chiusura, l'avvio silenzioso nell'area di notifica all'avvio di Windows, 5 combinazioni selezionabili di scorciatoie globali per la pulizia con un clic e l'aggiunta del comando rapido «Pulizia profonda» al menu contestuale di uno spazio vuoto del desktop di Windows.
-- **Leggerezza e animazioni**: quando la finestra viene ridotta a icona o nascosta nell'area di notifica, mette automaticamente in pausa aggiornamento e animazioni e recupera la memoria inattiva; include temi scuro e chiaro integrati (`Ctrl+T` per un passaggio fluido, segue il sistema per impostazione predefinita) e interfaccia bilingue in cinese semplificato e inglese (segue la lingua di sistema per impostazione predefinita, selezionabile nelle impostazioni e salvata in `cleaner.ini`).
+- **Leggerezza e animazioni**: quando la finestra viene ridotta a icona o nascosta nell'area di notifica, mette automaticamente in pausa aggiornamento e animazioni e recupera la memoria inattiva; include temi scuro e chiaro integrati (`Ctrl+T` per un passaggio fluido, segue il sistema per impostazione predefinita) e interfaccia in 20 lingue con supporto RTL per l'arabo (segue la lingua di sistema per impostazione predefinita, selezionabile nelle impostazioni e salvata in `cleaner.ini`).
 
 ### Parametri da riga di comando
 
@@ -58,7 +58,7 @@ cleaner è un task manager leggero per Windows scritto in C# e WPF. Oltre a visu
 | `--deepclean` / `--deep` | Esegue la pulizia profonda senza interfaccia |
 | `--autostart` / `--tray` | Avvia direttamente in modo silenzioso nell'area di notifica |
 | `--theme Light\|Dark` | Imposta temporaneamente il tema chiaro o scuro |
-| `--lang zh\|en` | Imposta temporaneamente l'interfaccia in cinese o inglese |
+| `--lang <code>` | Imposta temporaneamente la lingua dell'interfaccia (20 codici supportati, es. `it`, `en`, `ja`, `ar`) |
 
 ## Compilazione
 

@@ -127,7 +127,7 @@ namespace Cleaner
                 }
 
                 Application app = new Application();
-                AppSettings settings = AppSettings.Load();
+                AppSettings settings = isDemoMode ? new AppSettings() : AppSettings.Load();
                 if (!string.IsNullOrEmpty(themeOverride)) settings.Theme = themeOverride;
                 if (!string.IsNullOrEmpty(langOverride)) settings.Language = langOverride;
 

@@ -31,11 +31,11 @@ cleaner to lekki menedżer zadań dla systemu Windows napisany w języku C# z u�
 
 | Okno główne (ciemny motyw) | Okno główne (jasny motyw) |
 | :---: | :---: |
-| ![Okno główne — ciemny motyw](images/main-dark.png) | ![Okno główne — jasny motyw](images/main-light.png) |
+| ![Okno główne — ciemny motyw](images/main-pl.png) | ![Okno główne — jasny motyw](images/main-light-pl.png) |
 
-| Interfejs angielski | Okno zasilania i czyszczenia | Menu zasobnika systemowego |
-| :---: | :---: | :---: |
-| ![Interfejs angielski](images/main-en.png) | ![Okno zasilania](images/power-dialog.png) | ![Menu zasobnika](images/tray-menu.png) |
+| Okno zasilania i czyszczenia | Menu zasobnika systemowego |
+| :---: | :---: |
+| ![Okno zasilania](images/power-dialog-pl.png) | ![Menu zasobnika](images/tray-menu-pl.png) |
 
 ## Funkcje
 
@@ -48,7 +48,7 @@ cleaner to lekki menedżer zadań dla systemu Windows napisany w języku C# z u�
   - Biała lista, lista głębokiego zachowania i lista ochrony kluczowych procesów systemowych obsługują symbole wieloznaczne `*` oraz `?`, włączanie i wyłączanie pojedynczych reguł, importowanie przez wybór pliku `.exe`, edycję dwukrotnym kliknięciem, zbiorcze usuwanie oraz przywracanie ustawień domyślnych. Zmiany są na bieżąco synchronizowane z plikami `.txt` w tym samym katalogu.
   - 11 kluczowych procesów chroniących przed niebieskim ekranem BSOD (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm` oraz sam `cleaner`) jest na stałe zabezpieczonych blokadą jądra i nie zostanie zakończonych w żadnym trybie.
 - **Zasobnik systemowy, globalne skróty klawiszowe i menu pulpitu**: Obsługuje minimalizację do zasobnika przy zamykaniu, cichy autostart w zasobniku wraz z systemem, 5 zestawów globalnych skrótów klawiszowych do czyszczenia jednym kliknięciem do wyboru oraz dodawanie skrótu „Głębokie czyszczenie” do menu kontekstowego pustego obszaru pulpitu Windows.
-- **Lekkość i animacje**: Po zminimalizowaniu okna lub ukryciu go w zasobniku automatycznie wstrzymuje odświeżanie i animacje oraz zwalnia nieużywaną pamięć; oferuje wbudowany motyw ciemny i jasny (płynne przełączanie skrótem `Ctrl+T`, domyślnie zgodny z motywem systemu) oraz dwujęzyczny interfejs w języku chińskim uproszczonym i angielskim (domyślnie zgodny z językiem systemu, z możliwością zmiany w ustawieniach i zapisania w `cleaner.ini`).
+- **Lekkość i animacje**: Po zminimalizowaniu okna lub ukryciu go w zasobniku automatycznie wstrzymuje odświeżanie i animacje oraz zwalnia nieużywaną pamięć; oferuje wbudowany motyw ciemny i jasny (płynne przełączanie skrótem `Ctrl+T`, domyślnie zgodny z motywem systemu) oraz interfejs w 20 językach z obsługą układu RTL dla języka arabskiego (domyślnie zgodny z językiem systemu, z możliwością zmiany w ustawieniach i zapisania w `cleaner.ini`).
 
 ### Parametry wiersza poleceń
 
@@ -58,7 +58,7 @@ cleaner to lekki menedżer zadań dla systemu Windows napisany w języku C# z u�
 | `--deepclean` / `--deep` | Wykonuje głębokie czyszczenie bez wyświetlania interfejsu |
 | `--autostart` / `--tray` | Uruchamia program od razu w tle w zasobniku systemowym |
 | `--theme Light\|Dark` | Tymczasowo wymusza motyw jasny lub ciemny |
-| `--lang zh\|en` | Tymczasowo wymusza interfejs w języku chińskim lub angielskim |
+| `--lang <code>` | Tymczasowo wymusza język interfejsu (obsługuje 20 kodów języków, np. `pl`, `en`, `ja`, `ar`) |
 
 ## Budowanie
 

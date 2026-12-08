@@ -8,7 +8,8 @@
         Background="Transparent"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
-        FontFamily="{StaticResource AppFont}"
+        FontFamily="{DynamicResource AppFont}"
+        FlowDirection="{DynamicResource AppFlowDirection}"
         TextOptions.TextFormattingMode="Display"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
@@ -36,7 +37,7 @@
                         <TextBlock x:Name="IconGlyph" FontFamily="{StaticResource IconFont}" Text="&#xE7BA;" FontSize="18" Foreground="{DynamicResource ChipKillFg}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock x:Name="TxtTitle" FontFamily="{StaticResource DisplayFont}" FontSize="15.5" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtTitle" FontFamily="{DynamicResource DisplayFont}" FontSize="15.5" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"/>
                         <TextBlock x:Name="TxtMessage" FontSize="12.5" Foreground="{DynamicResource SubTextBrush}" Margin="0,5,0,0" LineHeight="19" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Grid>

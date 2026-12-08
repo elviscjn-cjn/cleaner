@@ -373,14 +373,17 @@ namespace Cleaner
         public TrayMenuWindow(MainController controller)
         {
             _controller = controller;
-            this.Width = 256;
-            this.SizeToContent = SizeToContent.Height;
+            this.MinWidth = 264;
+            this.MaxWidth = 356;
+            this.SizeToContent = SizeToContent.WidthAndHeight;
             this.WindowStyle = WindowStyle.None;
             this.AllowsTransparency = true;
             this.Background = Brushes.Transparent;
             this.ShowInTaskbar = false;
             this.Topmost = true;
             this.ResizeMode = ResizeMode.NoResize;
+            this.FlowDirection = Loc.CurrentFlowDirection;
+            this.SetResourceReference(Control.FontFamilyProperty, "AppFont");
 
             Border root = new Border();
             root.CornerRadius = new CornerRadius(11);
@@ -434,7 +437,8 @@ namespace Cleaner
             lbl.Text = text;
             lbl.FontSize = 12.5;
             lbl.VerticalAlignment = VerticalAlignment.Center;
-            lbl.Margin = new Thickness(6, 0, 0, 0);
+            lbl.Margin = new Thickness(6, 0, 6, 0);
+            lbl.TextTrimming = TextTrimming.CharacterEllipsis;
             lbl.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             Grid.SetColumn(lbl, 1);
             grid.Children.Add(lbl);
@@ -484,8 +488,8 @@ namespace Cleaner
             double workRightDip = mi.rcWork.Right / dpiX;
             double workBottomDip = mi.rcWork.Bottom / dpiY;
 
-            this.Measure(new Size(this.Width, double.PositiveInfinity));
-            double menuW = this.Width;
+            this.Measure(new Size(this.MaxWidth, double.PositiveInfinity));
+            double menuW = this.DesiredSize.Width > 100 ? this.DesiredSize.Width : 280.0;
             double menuH = this.DesiredSize.Height > 100 ? this.DesiredSize.Height : 380.0;
 
             double targetX = cursorXDip - (menuW / 2.0);

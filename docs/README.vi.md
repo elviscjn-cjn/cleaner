@@ -31,11 +31,11 @@ cleaner là trình quản lý tác vụ Windows gọn nhẹ được viết bằ
 
 | Giao diện chính (Tối) | Giao diện chính (Sáng) |
 | :---: | :---: |
-| ![Giao diện chính tối](images/main-dark.png) | ![Giao diện chính sáng](images/main-light.png) |
+| ![Giao diện chính tối](images/main-vi.png) | ![Giao diện chính sáng](images/main-light-vi.png) |
 
-| Giao diện tiếng Anh | Hộp thoại nguồn & dọn dẹp | Menu nhanh khay hệ thống |
-| :---: | :---: | :---: |
-| ![Giao diện tiếng Anh](images/main-en.png) | ![Hộp thoại nguồn](images/power-dialog.png) | ![Menu khay hệ thống](images/tray-menu.png) |
+| Hộp thoại nguồn & dọn dẹp | Menu nhanh khay hệ thống |
+| :---: | :---: |
+| ![Hộp thoại nguồn](images/power-dialog-vi.png) | ![Menu khay hệ thống](images/tray-menu-vi.png) |
 
 ## Tính năng nổi bật
 
@@ -48,7 +48,7 @@ cleaner là trình quản lý tác vụ Windows gọn nhẹ được viết bằ
   - Danh sách trắng, danh sách giữ lại khi dọn sâu và danh sách bảo vệ lõi hệ thống đều hỗ trợ ký tự đại diện `*` và `?`, cho phép bật/tắt từng quy tắc, duyệt chọn để nhập `.exe`, nhấp đúp để chỉnh sửa, xóa hàng loạt và khôi phục mặc định; mọi thay đổi được đồng bộ tức thì vào các tệp `.txt` cùng thư mục.
   - 11 tiến trình lõi chống màn hình xanh (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm` và chính `cleaner`) được khóa bảo vệ cố định ở mức nhân và sẽ không bao giờ bị kết thúc ở bất kỳ chế độ nào.
 - **Khay hệ thống, phím tắt toàn cục & menu chuột phải màn hình nền**: Hỗ trợ thu nhỏ xuống khay hệ thống khi đóng cửa sổ, khởi động âm thầm cùng Windows vào khay hệ thống, 5 tổ hợp phím tắt toàn cục tùy chọn cho dọn dẹp một nhấp, và thêm lối tắt "Dọn dẹp sâu" vào menu chuột phải trên vùng trống của màn hình nền Windows.
-- **Gọn nhẹ & hiệu ứng chuyển động**: Tự động tạm dừng làm mới, tạm ngưng hoạt ảnh và thu hồi bộ nhớ nhàn rỗi khi cửa sổ thu nhỏ hoặc ẩn xuống khay hệ thống; tích hợp sẵn chủ đề tối và sáng (chuyển mượt với `Ctrl+T`, mặc định theo hệ thống) cùng giao diện song ngữ tiếng Trung giản thể/tiếng Anh (mặc định theo ngôn ngữ hệ thống, có thể chuyển trong cài đặt và lưu vào `cleaner.ini`).
+- **Gọn nhẹ & hiệu ứng chuyển động**: Tự động tạm dừng làm mới, tạm ngưng hoạt ảnh và thu hồi bộ nhớ nhàn rỗi khi cửa sổ thu nhỏ hoặc ẩn xuống khay hệ thống; tích hợp sẵn chủ đề tối và sáng (chuyển mượt với `Ctrl+T`, mặc định theo hệ thống) cùng giao diện 20 ngôn ngữ hỗ trợ bố cục RTL tiếng Ả Rập (mặc định theo ngôn ngữ hệ thống, có thể chuyển trong cài đặt và lưu vào `cleaner.ini`).
 
 ### Tham số dòng lệnh
 
@@ -58,7 +58,7 @@ cleaner là trình quản lý tác vụ Windows gọn nhẹ được viết bằ
 | `--deepclean` / `--deep` | Chạy dọn dẹp sâu không giao diện |
 | `--autostart` / `--tray` | Khởi chạy và ẩn ngay xuống khay hệ thống |
 | `--theme Light\|Dark` | Chỉ định tạm thời chủ đề sáng hoặc tối |
-| `--lang zh\|en` | Chỉ định tạm thời giao diện tiếng Trung hoặc tiếng Anh |
+| `--lang <code>` | Chỉ định tạm thời ngôn ngữ giao diện (hỗ trợ 20 mã ngôn ngữ, ví dụ `vi`, `en`, `ja`, `ar`) |
 
 ## Cách biên dịch
 

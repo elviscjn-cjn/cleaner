@@ -31,11 +31,11 @@ cleaner adalah pengelola tugas Windows yang ringan dan ditulis dengan C# serta W
 
 | Antarmuka Utama (Gelap) | Antarmuka Utama (Terang) |
 | :---: | :---: |
-| ![Antarmuka Utama Gelap](images/main-dark.png) | ![Antarmuka Utama Terang](images/main-light.png) |
+| ![Antarmuka Utama Gelap](images/main-id.png) | ![Antarmuka Utama Terang](images/main-light-id.png) |
 
-| Antarmuka Bahasa Inggris | Dialog Daya & Pembersihan | Menu Cepat Baki Sistem |
-| :---: | :---: | :---: |
-| ![Antarmuka Bahasa Inggris](images/main-en.png) | ![Dialog Daya](images/power-dialog.png) | ![Menu Baki Sistem](images/tray-menu.png) |
+| Dialog Daya & Pembersihan | Menu Cepat Baki Sistem |
+| :---: | :---: |
+| ![Dialog Daya](images/power-dialog-id.png) | ![Menu Baki Sistem](images/tray-menu-id.png) |
 
 ## Fitur Utama
 
@@ -48,7 +48,7 @@ cleaner adalah pengelola tugas Windows yang ringan dan ditulis dengan C# serta W
   - Daftar putih, daftar simpan pembersihan mendalam, dan daftar perlindungan inti sistem mendukung wildcard `*` dan `?`, dilengkapi pengaktifan/penonaktifan per aturan, impor `.exe` melalui penjelajah berkas, penyuntingan klik ganda, penghapusan massal, dan pemulihan ke bawaan; setiap perubahan disinkronkan langsung ke berkas `.txt` di direktori yang sama.
   - 11 proses inti pencegah layar biru (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm`, serta `cleaner` itu sendiri) dilindungi secara permanen oleh kunci kernel dan tidak akan pernah dihentikan di mode mana pun.
 - **Baki Sistem, Pintasan Global & Menu Desktop**: Mendukung memperkecil ke baki sistem saat ditutup, mulai otomatis secara senyap ke baki sistem saat Windows menyala, 5 pilihan kombinasi pintasan global untuk pembersihan satu klik, serta menambahkan pintasan "Pembersihan Mendalam" pada menu klik kanan di area kosong desktop Windows.
-- **Ringan & Animasi**: Saat jendela diperkecil atau disembunyikan ke baki sistem, pembaruan dan animasi otomatis dijeda sekaligus membebaskan memori menganggur; dilengkapi tema gelap dan terang bawaan (beralih mulus dengan `Ctrl+T`, bawaan mengikuti tema sistem) serta antarmuka dwibahasa Mandarin Sederhana/Inggris (bawaan mengikuti bahasa sistem, dapat diubah di pengaturan dan disimpan ke `cleaner.ini`).
+- **Ringan & Animasi**: Saat jendela diperkecil atau disembunyikan ke baki sistem, pembaruan dan animasi otomatis dijeda sekaligus membebaskan memori menganggur; dilengkapi tema gelap dan terang bawaan (beralih mulus dengan `Ctrl+T`, bawaan mengikuti tema sistem) serta antarmuka 20 bahasa termasuk tata letak RTL bahasa Arab (bawaan mengikuti bahasa sistem, dapat diubah di pengaturan dan disimpan ke `cleaner.ini`).
 
 ### Argumen Baris Perintah
 
@@ -58,7 +58,7 @@ cleaner adalah pengelola tugas Windows yang ringan dan ditulis dengan C# serta W
 | `--deepclean` / `--deep` | Menjalankan pembersihan mendalam tanpa antarmuka |
 | `--autostart` / `--tray` | Langsung berjalan senyap di baki sistem saat dimulai |
 | `--theme Light\|Dark` | Menentukan tema terang atau gelap untuk sementara |
-| `--lang zh\|en` | Menentukan antarmuka Bahasa Mandarin atau Bahasa Inggris untuk sementara |
+| `--lang <code>` | Menentukan bahasa antarmuka untuk sementara (mendukung 20 kode bahasa, mis. `id`, `en`, `ja`, `ar`) |
 
 ## Cara Membangun
 

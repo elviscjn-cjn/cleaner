@@ -519,21 +519,20 @@ namespace Cleaner
         /// </summary>
         public static ScanSnapshot BuildDemoSnapshot()
         {
-            bool en = Loc.IsEnglish;
             var specs = new[]
             {
-                new { Name = "demo-browser",    Pid = 14280, Cnt = 14, MemMB = 1884.0, Cpu = 2.4, Kind = "Kill",   Title = en ? "Release Notes & Docs — Demo Browser" : "项目文档与发行说明 — Demo Browser",          R = 239, G = 68,  B = 68,  L = "B" },
-                new { Name = "demo-editor",     Pid = 9640,  Cnt = 6,  MemMB = 968.5,  Cpu = 1.2, Kind = "White",  Title = en ? "cleaner-workspace — Demo Editor" : "cleaner 工作区 — Demo Editor",                 R = 59,  G = 130, B = 246, L = "E" },
-                new { Name = "demo-studio",     Pid = 18312, Cnt = 4,  MemMB = 842.0,  Cpu = 3.1, Kind = "Kill",   Title = en ? "Timeline_Draft_04 — Demo Studio" : "剪辑草稿 04 — Demo Studio",                    R = 245, G = 158, B = 11,  L = "S" },
-                new { Name = "example-chat",    Pid = 11520, Cnt = 5,  MemMB = 412.6,  Cpu = 0.4, Kind = "Kill",   Title = en ? "General Channel — Example Chat" : "通用频道 — Example Chat",                      R = 16,  G = 185, B = 129, L = "C" },
-                new { Name = "demo-music",      Pid = 7420,  Cnt = 3,  MemMB = 264.2,  Cpu = 0.6, Kind = "White",  Title = en ? "Focus Playlist — Demo Music" : "专注歌单 — Demo Music",                           R = 34,  G = 197, B = 94,  L = "M" },
-                new { Name = "demo-notes",      Pid = 16044, Cnt = 2,  MemMB = 198.4,  Cpu = 0.1, Kind = "Kill",   Title = en ? "Weekly Checklist — Demo Notes" : "本周清单 — Demo Notes",                         R = 168, G = 85,  B = 247, L = "N" },
-                new { Name = "example-sync",    Pid = 6212,  Cnt = 3,  MemMB = 142.8,  Cpu = 0.2, Kind = "White",  Title = en ? "Cloud Sync · Up to date" : "云同步 · 已是最新",                                R = 14,  G = 165, B = 233, L = "Y" },
-                new { Name = "example-service", Pid = 12896, Cnt = 4,  MemMB = 118.5,  Cpu = 0.3, Kind = "Kill",   Title = "",                                                                                R = 249, G = 115, B = 22,  L = "X" },
-                new { Name = "demo-capture",    Pid = 5108,  Cnt = 2,  MemMB = 86.3,   Cpu = 0.0, Kind = "White",  Title = en ? "Tray Ready" : "托盘待命中",                                                      R = 20,  G = 184, B = 166, L = "P" },
-                new { Name = "explorer",        Pid = 4120,  Cnt = 1,  MemMB = 156.4,  Cpu = 0.5, Kind = "System", Title = en ? "Desktop Shell" : "桌面外壳",                                                   R = 100, G = 116, B = 139, L = "W" },
-                new { Name = "dwm",             Pid = 2248,  Cnt = 1,  MemMB = 134.2,  Cpu = 0.8, Kind = "System", Title = en ? "Desktop Window Manager" : "桌面窗口管理器",                                   R = 100, G = 116, B = 139, L = "D" },
-                new { Name = "powershell",      Pid = 19804, Cnt = 2,  MemMB = 94.6,   Cpu = 0.1, Kind = "System", Title = "Windows PowerShell",                                                              R = 59,  G = 130, B = 246, L = ">" }
+                new { Name = "demo-browser",    Pid = 14280, Cnt = 14, MemMB = 1884.0, Cpu = 2.4, Kind = "Kill",   Title = Loc.T("DemoTitleBrowser"),  R = 239, G = 68,  B = 68,  L = "B" },
+                new { Name = "demo-editor",     Pid = 9640,  Cnt = 6,  MemMB = 968.5,  Cpu = 1.2, Kind = "White",  Title = Loc.T("DemoTitleEditor"),   R = 59,  G = 130, B = 246, L = "E" },
+                new { Name = "demo-studio",     Pid = 18312, Cnt = 4,  MemMB = 842.0,  Cpu = 3.1, Kind = "Kill",   Title = Loc.T("DemoTitleStudio"),   R = 245, G = 158, B = 11,  L = "S" },
+                new { Name = "example-chat",    Pid = 11520, Cnt = 5,  MemMB = 412.6,  Cpu = 0.4, Kind = "Kill",   Title = Loc.T("DemoTitleChat"),     R = 16,  G = 185, B = 129, L = "C" },
+                new { Name = "demo-music",      Pid = 7420,  Cnt = 3,  MemMB = 264.2,  Cpu = 0.6, Kind = "White",  Title = Loc.T("DemoTitleMusic"),    R = 34,  G = 197, B = 94,  L = "M" },
+                new { Name = "demo-notes",      Pid = 16044, Cnt = 2,  MemMB = 198.4,  Cpu = 0.1, Kind = "Kill",   Title = Loc.T("DemoTitleNotes"),    R = 168, G = 85,  B = 247, L = "N" },
+                new { Name = "example-sync",    Pid = 6212,  Cnt = 3,  MemMB = 142.8,  Cpu = 0.2, Kind = "White",  Title = Loc.T("DemoTitleSync"),     R = 14,  G = 165, B = 233, L = "Y" },
+                new { Name = "example-service", Pid = 12896, Cnt = 4,  MemMB = 118.5,  Cpu = 0.3, Kind = "Kill",   Title = "",                         R = 249, G = 115, B = 22,  L = "X" },
+                new { Name = "demo-capture",    Pid = 5108,  Cnt = 2,  MemMB = 86.3,   Cpu = 0.0, Kind = "White",  Title = Loc.T("DemoTitleCapture"),  R = 20,  G = 184, B = 166, L = "P" },
+                new { Name = "explorer",        Pid = 4120,  Cnt = 1,  MemMB = 156.4,  Cpu = 0.5, Kind = "System", Title = Loc.T("DemoTitleExplorer"), R = 100, G = 116, B = 139, L = "W" },
+                new { Name = "dwm",             Pid = 2248,  Cnt = 1,  MemMB = 134.2,  Cpu = 0.8, Kind = "System", Title = Loc.T("DemoTitleDwm"),      R = 100, G = 116, B = 139, L = "D" },
+                new { Name = "powershell",      Pid = 19804, Cnt = 2,  MemMB = 94.6,   Cpu = 0.1, Kind = "System", Title = "Windows PowerShell",       R = 59,  G = 130, B = 246, L = ">" }
             };
 
             List<AppRow> rows = new List<AppRow>();

@@ -31,11 +31,11 @@ cleaner ist ein schlanker Windows-Task-Manager, entwickelt in C# und WPF. Neben 
 
 | Hauptfenster (Dunkel) | Hauptfenster (Hell) |
 | :---: | :---: |
-| ![Hauptfenster dunkel](images/main-dark.png) | ![Hauptfenster hell](images/main-light.png) |
+| ![Hauptfenster dunkel](images/main-de.png) | ![Hauptfenster hell](images/main-light-de.png) |
 
-| Englische Oberfläche | Energie- & Bereinigungsdialog | Tray-Schnellmenü |
-| :---: | :---: | :---: |
-| ![Englische Oberfläche](images/main-en.png) | ![Energiedialog](images/power-dialog.png) | ![Tray-Menü](images/tray-menu.png) |
+| Energie- & Bereinigungsdialog | Tray-Schnellmenü |
+| :---: | :---: |
+| ![Energiedialog](images/power-dialog-de.png) | ![Tray-Menü](images/tray-menu-de.png) |
 
 ## Funktionen
 
@@ -48,7 +48,7 @@ cleaner ist ein schlanker Windows-Task-Manager, entwickelt in C# und WPF. Neben 
   - Whitelist, Tiefen-Aufbewahrungsliste und Kernsystemschutz unterstützen die Platzhalter `*` und `?`, das einzelne Aktivieren/Deaktivieren, den Import durch Durchsuchen von `.exe`-Dateien, Bearbeitung per Doppelklick, Massenlöschung sowie das Zurücksetzen auf Standardwerte. Änderungen werden in Echtzeit mit den `.txt`-Dateien im selben Verzeichnis synchronisiert.
   - 11 Bluescreen-kritische Kernprozesse (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm` sowie `cleaner` selbst) sind dauerhaft per Kernsperre geschützt und werden in keinem Modus beendet.
 - **Infobereich (Tray), globale Hotkeys & Desktop-Kontextmenü**: Unterstützt Minimieren in den Infobereich beim Schließen, stillen Autostart in den Infobereich beim Systemstart, 5 wählbare globale Hotkeys für die Ein-Klick-Bereinigung sowie das Hinzufügen einer Schnellverknüpfung „Tiefenbereinigung“ zum Kontextmenü einer freien Fläche auf dem Windows-Desktop.
-- **Leichtgewichtig & Animationen**: Beim Minimieren oder Ausblenden des Fensters in den Infobereich werden Aktualisierung und Animationen automatisch pausiert und ungenutzter Speicher freigegeben; enthält ein integriertes dunkles und helles Design (`Ctrl+T` zum sanften Umschalten, folgt standardmäßig dem System) sowie eine zweisprachige Oberfläche auf vereinfachtem Chinesisch und Englisch (folgt standardmäßig der Systemsprache, in den Einstellungen umschaltbar und in `cleaner.ini` gespeichert).
+- **Leichtgewichtig & Animationen**: Beim Minimieren oder Ausblenden des Fensters in den Infobereich werden Aktualisierung und Animationen automatisch pausiert und ungenutzter Speicher freigegeben; enthält ein integriertes dunkles und helles Design (`Ctrl+T` zum sanften Umschalten, folgt standardmäßig dem System) sowie eine Oberfläche in 20 Sprachen inklusive arabischem RTL-Layout (folgt standardmäßig der Systemsprache, in den Einstellungen umschaltbar und in `cleaner.ini` gespeichert).
 
 ### Befehlszeilenparameter
 
@@ -58,7 +58,7 @@ cleaner ist ein schlanker Windows-Task-Manager, entwickelt in C# und WPF. Neben 
 | `--deepclean` / `--deep` | Führt die Tiefenbereinigung ohne Oberfläche aus |
 | `--autostart` / `--tray` | Startet direkt still im Infobereich (Tray) |
 | `--theme Light\|Dark` | Legt vorübergehend das helle oder dunkle Design fest |
-| `--lang zh\|en` | Legt vorübergehend die chinesische oder englische Oberfläche fest |
+| `--lang <code>` | Legt vorübergehend die Oberflächensprache fest (20 Sprachcodes unterstützt, z. B. `de`, `en`, `ja`, `ar`) |
 
 ## Erstellen (Build)
 

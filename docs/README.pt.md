@@ -31,11 +31,11 @@ cleaner é um gerenciador de tarefas leve para Windows escrito em C# e WPF. Alé
 
 | Janela principal (Escuro) | Janela principal (Claro) |
 | :---: | :---: |
-| ![Janela principal escuro](images/main-dark.png) | ![Janela principal claro](images/main-light.png) |
+| ![Janela principal escuro](images/main-pt.png) | ![Janela principal claro](images/main-light-pt.png) |
 
-| Interface em inglês | Diálogo de energia e limpeza | Menu rápido da bandeja |
-| :---: | :---: | :---: |
-| ![Interface em inglês](images/main-en.png) | ![Diálogo de energia](images/power-dialog.png) | ![Menu da bandeja](images/tray-menu.png) |
+| Diálogo de energia e limpeza | Menu rápido da bandeja |
+| :---: | :---: |
+| ![Diálogo de energia](images/power-dialog-pt.png) | ![Menu da bandeja](images/tray-menu-pt.png) |
 
 ## Recursos
 
@@ -48,7 +48,7 @@ cleaner é um gerenciador de tarefas leve para Windows escrito em C# e WPF. Alé
   - A lista de permissões, a lista de retenção profunda e a proteção central do sistema aceitam curingas `*` e `?`, ativação/desativação por item, importação navegando por arquivos `.exe`, edição por duplo clique, exclusão em lote e restauração para os padrões, sincronizando alterações em tempo real com os arquivos `.txt` no mesmo diretório.
   - 11 processos críticos do sistema contra tela azul (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm` e o próprio `cleaner`) ficam permanentemente protegidos por trava de núcleo e nunca são encerrados em nenhum modo.
 - **Bandeja do sistema, atalhos globais e menu da área de trabalho**: suporta minimizar para a bandeja ao fechar, inicialização silenciosa na bandeja junto com o Windows, 5 opções de atalho global para limpeza com um clique e adição de um atalho "Limpeza profunda" ao menu de contexto de áreas vazias da área de trabalho do Windows.
-- **Leveza e animações**: ao minimizar ou ocultar a janela para a bandeja do sistema, pausa automaticamente a atualização e as animações e libera a memória ociosa; inclui temas escuro e claro integrados (`Ctrl+T` para alternar suavemente; segue o sistema por padrão) e interface bilíngue em chinês simplificado e inglês (segue o idioma do sistema por padrão, podendo ser alternada nas configurações e salva em `cleaner.ini`).
+- **Leveza e animações**: ao minimizar ou ocultar a janela para a bandeja do sistema, pausa automaticamente a atualização e as animações e libera a memória ociosa; inclui temas escuro e claro integrados (`Ctrl+T` para alternar suavemente; segue o sistema por padrão) e interface em 20 idiomas com suporte RTL para árabe (segue o idioma do sistema por padrão, podendo ser alternada nas configurações e salva em `cleaner.ini`).
 
 ### Parâmetros de linha de comando
 
@@ -58,7 +58,7 @@ cleaner é um gerenciador de tarefas leve para Windows escrito em C# e WPF. Alé
 | `--deepclean` / `--deep` | Executa a limpeza profunda sem interface |
 | `--autostart` / `--tray` | Inicia silenciosamente diretamente na bandeja do sistema |
 | `--theme Light\|Dark` | Define temporariamente o tema claro ou escuro |
-| `--lang zh\|en` | Define temporariamente a interface em chinês ou inglês |
+| `--lang <code>` | Define temporariamente o idioma da interface (20 códigos suportados, ex.: `pt`, `en`, `ja`, `ar`) |
 
 ## Como compilar
 

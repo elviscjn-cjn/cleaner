@@ -385,6 +385,40 @@ namespace Cleaner
 
         private void LoadAllRulesFromDisk()
         {
+            if (_isDemoMode)
+            {
+                // 演示模式完全脱离本机个人名单与磁盘配置，使用全虚构示例条目保证零隐私泄露且跨语言数据一致
+                _whiteRules = new List<RuleEntry>
+                {
+                    new RuleEntry { Enabled = true, Rule = "demo-editor*", Note = "Demo Editor" },
+                    new RuleEntry { Enabled = true, Rule = "demo-music*", Note = "Demo Music" },
+                    new RuleEntry { Enabled = true, Rule = "example-sync*", Note = "Cloud Sync" },
+                    new RuleEntry { Enabled = true, Rule = "demo-capture*", Note = "Screen Capture" },
+                    new RuleEntry { Enabled = true, Rule = "ime-helper*", Note = "IME Helper" },
+                    new RuleEntry { Enabled = true, Rule = "tray-tool*", Note = "Tray Utility" },
+                    new RuleEntry { Enabled = true, Rule = "audio-mixer*", Note = "Audio Utility" },
+                    new RuleEntry { Enabled = true, Rule = "clipboard*", Note = "Clipboard Tool" }
+                };
+                _deepKeepRules = new List<RuleEntry>
+                {
+                    new RuleEntry { Enabled = true, Rule = "ime-helper*", Note = "IME Helper" },
+                    new RuleEntry { Enabled = true, Rule = "audio-mixer*", Note = "Audio Utility" }
+                };
+                _sysProtectRules = new List<RuleEntry>();
+                foreach (string k in new[] { "system", "idle", "registry", "smss", "csrss", "wininit", "winlogon", "services", "lsass", "dwm", AppInfo.Name })
+                {
+                    _sysProtectRules.Add(new RuleEntry { Enabled = true, Rule = k, Note = Loc.GetKernelLockedNote(k), IsLocked = true });
+                }
+                foreach (string s in new[] { "explorer", "svchost", "sihost", "taskhostw", "fontdrvhost", "ctfmon", "powershell", "dwm", "RuntimeBroker", "ShellExperienceHost", "StartMenuExperienceHost", "SearchHost", "TextInputHost", "audiodg", "spoolsv" })
+                {
+                    if (!_sysProtectRules.Any(r => r.Rule.Equals(s, StringComparison.OrdinalIgnoreCase)))
+                        _sysProtectRules.Add(new RuleEntry { Enabled = true, Rule = s, Note = Loc.T("FallbackSysNote"), IsLocked = false });
+                }
+                _residentApps = new List<ResidentAppEntry>();
+                SyncCollectionsFromLists();
+                return;
+            }
+
             _whiteRules = WhitelistService.Load();
             _deepKeepRules = WhitelistService.LoadDeepKeep();
             _sysProtectRules = WhitelistService.LoadSystemProtected(true);
@@ -496,12 +530,34 @@ namespace Cleaner
             return fallback;
         }
 
+        private void PopulateLanguageCombo()
+        {
+            if (CmbLanguage == null) return;
+            CmbLanguage.Items.Clear();
+
+            ComboBoxItem sysItem = new ComboBoxItem { Tag = "System" };
+            sysItem.SetResourceReference(ContentControl.ContentProperty, "Str_LangSystem");
+            CmbLanguage.Items.Add(sysItem);
+
+            for (int i = 0; i < Loc.SupportedLanguages.Length; i++)
+            {
+                LanguageInfo info = Loc.SupportedLanguages[i];
+                ComboBoxItem item = new ComboBoxItem
+                {
+                    Content = info.NativeName,
+                    Tag = info.Code
+                };
+                if (info.IsRtl) item.FlowDirection = FlowDirection.RightToLeft;
+                CmbLanguage.Items.Add(item);
+            }
+        }
+
         private void PopulateStrategyControls()
         {
             ChkGroup.IsChecked = _settings.GroupByName;
             ChkCloseToTray.IsChecked = _settings.CloseToTray;
-            ChkAutoStart.IsChecked = AppSettings.IsAutoStartEnabled();
-            ChkDesktopMenu.IsChecked = AppSettings.IsDesktopMenuEnabled();
+            ChkAutoStart.IsChecked = _isDemoMode ? false : AppSettings.IsAutoStartEnabled();
+            ChkDesktopMenu.IsChecked = _isDemoMode ? false : AppSettings.IsDesktopMenuEnabled();
 
             SelectComboByTag(CmbOneClickKillMode, _settings.OneClickKillMode);
             SelectComboByTag(CmbOneClickGracefulMs, _settings.OneClickGracefulWaitMs.ToString());
@@ -509,7 +565,8 @@ namespace Cleaner
             ChkOneClickConfirm.IsChecked = _settings.OneClickConfirm;
             ChkHotkeyEnabled.IsChecked = _settings.HotkeyEnabled;
             SelectComboByTag(CmbHotkeyPreset, _settings.HotkeyPreset);
-            SelectComboByTag(CmbLanguage, string.IsNullOrEmpty(_settings.Language) ? "System" : _settings.Language);
+            PopulateLanguageCombo();
+            SelectComboByTag(CmbLanguage, Loc.NormalizeSettingValue(_settings.Language));
 
             SelectComboByTag(CmbShutdownPreAction, _settings.ShutdownPreAction);
             SelectComboByTag(CmbShutdownCountdown, _settings.ShutdownCountdownSec.ToString());
@@ -604,9 +661,10 @@ namespace Cleaner
 
         private void ApplyLanguageChange(string langCode, bool showToast)
         {
-            _settings.Language = string.IsNullOrEmpty(langCode) ? "System" : langCode;
-            _settings.Save();
+            _settings.Language = Loc.NormalizeSettingValue(langCode);
+            if (!_isDemoMode) _settings.Save();
             Loc.Apply(_settings.Language);
+            if (Win != null) Win.FlowDirection = Loc.CurrentFlowDirection;
             UpdateLocalizedGridHeaders();
             UpdateHotkeyHintLabel();
             SetupContextMenus();
@@ -1457,7 +1515,7 @@ namespace Cleaner
                         FrameworkElement content = tm.Content as FrameworkElement;
                         if (content != null)
                         {
-                            double wDip = tm.ActualWidth > 50 ? tm.ActualWidth + 32 : 288;
+                            double wDip = tm.ActualWidth > 50 ? tm.ActualWidth + 32 : 300;
                             double hDip = tm.ActualHeight > 50 ? tm.ActualHeight + 32 : 420;
                             RenderElementWithWallpaper(content, wDip, hDip, 16, 16, _snapshotPath, _settings.IsDark);
                         }
@@ -1480,7 +1538,7 @@ namespace Cleaner
                         FrameworkElement content = dlg.Content as FrameworkElement;
                         if (content != null)
                         {
-                            double wDip = dlg.ActualWidth > 100 ? dlg.ActualWidth : 580;
+                            double wDip = dlg.ActualWidth > 100 ? dlg.ActualWidth : 620;
                             double hDip = dlg.ActualHeight > 100 ? dlg.ActualHeight : 420;
                             RenderElementWithWallpaper(content, wDip, hDip, 0, 0, _snapshotPath, _settings.IsDark);
                         }
@@ -1519,8 +1577,17 @@ namespace Cleaner
                     ? new LinearGradientBrush(Color.FromRgb(18, 24, 38), Color.FromRgb(10, 12, 20), 45)
                     : new LinearGradientBrush(Color.FromRgb(226, 234, 246), Color.FromRgb(242, 246, 252), 45);
                 dc.DrawRectangle(wall, null, new Rect(0, 0, wDip, hDip));
+                bool mirrorRtl = content.FlowDirection == FlowDirection.RightToLeft;
+                if (mirrorRtl)
+                {
+                    dc.PushTransform(new ScaleTransform(-1, 1, wDip / 2.0, 0));
+                }
                 VisualBrush vb = new VisualBrush(content) { Stretch = Stretch.None };
                 dc.DrawRectangle(vb, null, new Rect(offsetX, offsetY, wDip - offsetX * 2, hDip - offsetY * 2));
+                if (mirrorRtl)
+                {
+                    dc.Pop();
+                }
             }
 
             RenderTargetBitmap rtb = new RenderTargetBitmap((int)Math.Ceiling(wDip), (int)Math.Ceiling(hDip), 96, 96, PixelFormats.Pbgra32);

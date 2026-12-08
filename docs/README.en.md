@@ -31,11 +31,11 @@ cleaner is a lightweight Windows task manager written in C# and WPF. Beyond insp
 
 | Main Window (Dark) | Main Window (Light) |
 | :---: | :---: |
-| ![Main Window Dark](images/main-dark.png) | ![Main Window Light](images/main-light.png) |
+| ![Main Window Dark](images/main-en.png) | ![Main Window Light](images/main-light-en.png) |
 
-| English UI | Power & Clean Dialog | Tray Context Menu |
-| :---: | :---: | :---: |
-| ![English UI](images/main-en.png) | ![Power Dialog](images/power-dialog.png) | ![Tray Menu](images/tray-menu.png) |
+| Power & Clean Dialog | Tray Context Menu |
+| :---: | :---: |
+| ![Power Dialog](images/power-dialog-en.png) | ![Tray Menu](images/tray-menu-en.png) |
 
 ## Features
 
@@ -48,7 +48,7 @@ cleaner is a lightweight Windows task manager written in C# and WPF. Beyond insp
   - Whitelist, Deep-Keep List, and System Protection List all support `*` and `?` wildcards, per-entry toggle, browsing `.exe` files to import, double-click inline editing, batch deletion, and reset to defaults. Changes sync immediately to `.txt` files in the same directory.
   - 11 BSOD-critical core processes (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm`, and `cleaner` itself) are permanently locked by the kernel guard and will never be terminated in any mode.
 - **System Tray, Global Hotkeys & Desktop Context Menu**: Supports minimizing to tray on close, silent auto-start to tray at Windows login, 5 selectable global hotkeys for One-Click Clean, and adding a "Deep Clean" shortcut to the Windows desktop blank-area context menu.
-- **Lightweight & Smooth UI**: Automatically pauses refresh and animations while reclaiming idle memory whenever minimized or hidden to the system tray; includes built-in Dark and Light themes (smooth toggle with `Ctrl+T`, follows the system theme by default) and Simplified Chinese / English bilingual UI (follows the system language by default, switchable in settings and persisted to `cleaner.ini`).
+- **Lightweight & Smooth UI**: Automatically pauses refresh and animations while reclaiming idle memory whenever minimized or hidden to the system tray; includes built-in Dark and Light themes (smooth toggle with `Ctrl+T`, follows the system theme by default) and a 20-language UI with Arabic RTL support (follows the system language by default, switchable in settings and persisted to `cleaner.ini`).
 
 ### Command-Line Arguments
 
@@ -58,7 +58,7 @@ cleaner is a lightweight Windows task manager written in C# and WPF. Beyond insp
 | `--deepclean` / `--deep` | Run Deep Clean headlessly |
 | `--autostart` / `--tray` | Start silently and stay minimized in the system tray |
 | `--theme Light\|Dark` | Temporarily override the UI theme to Light or Dark |
-| `--lang zh\|en` | Temporarily override the UI language to Chinese or English |
+| `--lang <code>` | Temporarily override the UI language (20 codes supported, e.g. `zh-CN`, `en`, `ja`, `ar`) |
 
 ## Building from Source
 

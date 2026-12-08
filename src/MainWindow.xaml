@@ -7,7 +7,8 @@
         WindowStyle="None"
         Background="Transparent"
         Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource AppFont}"
+        FontFamily="{DynamicResource AppFont}"
+        FlowDirection="{DynamicResource AppFlowDirection}"
         TextOptions.TextFormattingMode="Display"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
@@ -23,7 +24,7 @@
     <Grid x:Name="RootGrid" Background="{DynamicResource BgBrush}">
         <Grid.ColumnDefinitions>
             <!-- 左侧重材质导航与核心指挥侧边栏 -->
-            <ColumnDefinition Width="244"/>
+            <ColumnDefinition Width="258"/>
             <!-- 右侧主工作区 -->
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
@@ -51,7 +52,7 @@
                         <StackPanel VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="cleaner"
-                                           FontFamily="{StaticResource DisplayFont}"
+                                           FontFamily="{DynamicResource DisplayFont}"
                                            FontSize="14.5"
                                            FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextBrush}"/>
@@ -59,7 +60,8 @@
                                         CornerRadius="4"
                                         Padding="5,1"
                                         Margin="7,0,0,0"
-                                        VerticalAlignment="Center">
+                                        VerticalAlignment="Center"
+                                        FlowDirection="LeftToRight">
                                     <TextBlock Text="v2.0"
                                                FontFamily="{StaticResource MonoFont}"
                                                FontSize="10"
@@ -70,7 +72,8 @@
                             <TextBlock Text="{DynamicResource Str_AppSubtitle}"
                                        FontSize="11"
                                        Foreground="{DynamicResource MutedBrush}"
-                                       Margin="0,1,0,0"/>
+                                       Margin="0,1,0,0"
+                                       TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                     </StackPanel>
                 </Grid>
@@ -91,7 +94,7 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFont}" Text="&#xE71D;" FontSize="14" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_NavRunning}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_NavRunning}" VerticalAlignment="Center" Margin="4,0,4,0" TextTrimming="CharacterEllipsis"/>
                             <Border Grid.Column="2" Background="{DynamicResource NavBadgeBg}" CornerRadius="9" Padding="6,1" VerticalAlignment="Center">
                                 <TextBlock x:Name="TxtNavRunningCount" Text="0" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource SubTextBrush}"/>
                             </Border>
@@ -106,7 +109,7 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFont}" Text="&#xE9E9;" FontSize="14" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_NavStrategy}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_NavStrategy}" VerticalAlignment="Center" Margin="4,0,4,0" TextTrimming="CharacterEllipsis"/>
                             <Border Grid.Column="2" Background="{DynamicResource NavBadgeBg}" CornerRadius="9" Padding="6,1" VerticalAlignment="Center">
                                 <TextBlock Text="{DynamicResource Str_NavBadgeCustom}" FontSize="10" Foreground="{DynamicResource AccentBrush}"/>
                             </Border>
@@ -127,7 +130,7 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFont}" Text="&#xE83D;" FontSize="14" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_NavWhite}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_NavWhite}" VerticalAlignment="Center" Margin="4,0,4,0" TextTrimming="CharacterEllipsis"/>
                             <Border Grid.Column="2" Background="{DynamicResource NavBadgeBg}" CornerRadius="9" Padding="6,1" VerticalAlignment="Center">
                                 <TextBlock x:Name="TxtNavWhiteCount" Text="0" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource SubTextBrush}"/>
                             </Border>
@@ -142,7 +145,7 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFont}" Text="&#xE72E;" FontSize="14" VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_NavSysProtect}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_NavSysProtect}" VerticalAlignment="Center" Margin="4,0,4,0" TextTrimming="CharacterEllipsis"/>
                             <Border Grid.Column="2" Background="{DynamicResource NavBadgeBg}" CornerRadius="9" Padding="6,1" VerticalAlignment="Center">
                                 <TextBlock x:Name="TxtNavSysCount" Text="0" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource SubTextBrush}"/>
                             </Border>
@@ -167,11 +170,15 @@
                                 HorizontalContentAlignment="Stretch"
                                 ToolTip="{DynamicResource Str_TipCleanAll}">
                             <Grid>
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE945;" FontSize="13.5" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                                    <TextBlock Text="{DynamicResource Str_BtnCleanAll}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFont}" Text="&#xE945;" FontSize="13.5" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                <TextBlock Grid.Column="1" Text="{DynamicResource Str_BtnCleanAll}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,6,0"/>
                                 <Border x:Name="BadgeKillable"
+                                        Grid.Column="2"
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Background="#36FFFFFF"
@@ -195,10 +202,14 @@
                                     Height="32"
                                     Padding="6,0"
                                     ToolTip="{DynamicResource Str_TipDeepClean}">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE74D;" FontSize="11.5" Foreground="{DynamicResource ChipKillFg}" VerticalAlignment="Center" Margin="0,0,4,0"/>
-                                    <TextBlock Text="{DynamicResource Str_BtnDeepClean}" FontSize="11.5" VerticalAlignment="Center"/>
-                                </StackPanel>
+                                <Grid HorizontalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFont}" Text="&#xE74D;" FontSize="11.5" Foreground="{DynamicResource ChipKillFg}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <TextBlock Grid.Column="1" Text="{DynamicResource Str_BtnDeepClean}" FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </Grid>
                             </Button>
 
                             <Button x:Name="BtnPower"
@@ -207,10 +218,14 @@
                                     Height="32"
                                     Padding="6,0"
                                     ToolTip="{DynamicResource Str_TipPower}">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE7E8;" FontSize="11.5" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
-                                    <TextBlock Text="{DynamicResource Str_BtnPower}" FontSize="11.5" VerticalAlignment="Center"/>
-                                </StackPanel>
+                                <Grid HorizontalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFont}" Text="&#xE7E8;" FontSize="11.5" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <TextBlock Grid.Column="1" Text="{DynamicResource Str_BtnPower}" FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </Grid>
                             </Button>
                         </Grid>
 
@@ -229,12 +244,16 @@
                                     Padding="6,0"
                                     Background="Transparent"
                                     BorderBrush="Transparent"
-                                    HorizontalContentAlignment="Left"
+                                    HorizontalContentAlignment="Stretch"
                                     ToolTip="{DynamicResource Str_TipRestoreAll}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE777;" FontSize="12" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="{DynamicResource Str_BtnRestoreAll}" FontSize="12" Foreground="{DynamicResource SubTextBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
+                                <Grid VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" FontFamily="{StaticResource IconFont}" Text="&#xE777;" FontSize="12" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Grid.Column="1" Text="{DynamicResource Str_BtnRestoreAll}" FontSize="12" Foreground="{DynamicResource SubTextBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </Grid>
                             </Button>
                             <TextBlock x:Name="TxtSidebarHotkey"
                                        Grid.Column="1"
@@ -244,6 +263,7 @@
                                        Foreground="{DynamicResource MutedBrush}"
                                        VerticalAlignment="Center"
                                        Margin="4,0,2,0"
+                                       FlowDirection="LeftToRight"
                                        ToolTip="{DynamicResource Str_TipSidebarHotkey}"/>
                         </Grid>
                     </StackPanel>
@@ -276,7 +296,7 @@
                     <TextBlock x:Name="TxtPageTitle"
                                Grid.Column="0"
                                Text="{DynamicResource Str_PageRunningTitle}"
-                               FontFamily="{StaticResource DisplayFont}"
+                               FontFamily="{DynamicResource DisplayFont}"
                                FontSize="14.5"
                                FontWeight="SemiBold"
                                Foreground="{DynamicResource TextBrush}"
@@ -293,7 +313,7 @@
 
                 <!-- 中间极简圆角搜索框 -->
                 <Grid Grid.Column="1" VerticalAlignment="Center" Margin="8,0,12,0" WindowChrome.IsHitTestVisibleInChrome="True">
-                    <Border Width="272" Height="30"
+                    <Border Width="248" Height="30"
                             HorizontalAlignment="Right"
                             CornerRadius="15"
                             Background="{DynamicResource SearchBgBrush}"
@@ -399,8 +419,8 @@
                                     <TextBlock Text="{DynamicResource Str_StatRunningTitle}" FontSize="11.5" Foreground="{DynamicResource SubTextBrush}"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,4,0,0">
-                                    <TextBlock x:Name="TxtStatRunning" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"/>
-                                    <TextBlock x:Name="TxtStatRunningSub" Text="" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,3" VerticalAlignment="Bottom"/>
+                                    <TextBlock x:Name="TxtStatRunning" Text="0" FontFamily="{DynamicResource DisplayFont}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"/>
+                                    <TextBlock x:Name="TxtStatRunningSub" Text="" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,3" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -412,8 +432,8 @@
                                     <TextBlock Text="{DynamicResource Str_StatKillableTitle}" FontSize="11.5" Foreground="{DynamicResource SubTextBrush}"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,4,0,0">
-                                    <TextBlock x:Name="TxtStatKillable" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource ChipKillFg}"/>
-                                    <TextBlock x:Name="TxtStatKillableSub" Text="" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,3" VerticalAlignment="Bottom"/>
+                                    <TextBlock x:Name="TxtStatKillable" Text="0" FontFamily="{DynamicResource DisplayFont}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource ChipKillFg}"/>
+                                    <TextBlock x:Name="TxtStatKillableSub" Text="" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,3" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -425,8 +445,8 @@
                                     <TextBlock Text="{DynamicResource Str_StatMemTitle}" FontSize="11.5" Foreground="{DynamicResource SubTextBrush}"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,4,0,0">
-                                    <TextBlock x:Name="TxtStatMem" Text="0 MB" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}"/>
-                                    <TextBlock x:Name="TxtStatMemSub" Text="" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,3" VerticalAlignment="Bottom"/>
+                                    <TextBlock x:Name="TxtStatMem" Text="0 MB" FontFamily="{DynamicResource DisplayFont}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" FlowDirection="LeftToRight"/>
+                                    <TextBlock x:Name="TxtStatMemSub" Text="" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,3" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -438,8 +458,8 @@
                                     <TextBlock Text="{DynamicResource Str_StatRulesTitle}" FontSize="11.5" Foreground="{DynamicResource SubTextBrush}"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,4,0,0">
-                                    <TextBlock x:Name="TxtStatRules" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource ChipWhiteFg}"/>
-                                    <TextBlock x:Name="TxtStatRulesSub" Text="" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,3" VerticalAlignment="Bottom"/>
+                                    <TextBlock x:Name="TxtStatRules" Text="0" FontFamily="{DynamicResource DisplayFont}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource ChipWhiteFg}"/>
+                                    <TextBlock x:Name="TxtStatRulesSub" Text="" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,3" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -492,10 +512,10 @@
                             <Grid Grid.Row="1">
                                 <DataGrid x:Name="GridApps">
                                     <DataGrid.Columns>
-                                        <DataGridTemplateColumn Header="软件 / 进程" Width="230">
+                                        <DataGridTemplateColumn Header="软件 / 进程" Width="220">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" FlowDirection="LeftToRight">
                                                         <Image Source="{Binding Icon}" Width="20" Height="20" Margin="0,0,9,0" RenderOptions.BitmapScalingMode="HighQuality"/>
                                                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                         <TextBlock Text="{Binding CountBadge}" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="6,1,0,0" VerticalAlignment="Center"/>
@@ -512,16 +532,30 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTextColumn Header="PID" Binding="{Binding PidText}" Width="106" FontFamily="{StaticResource MonoFont}" SortMemberPath="FirstPid"/>
+                                        <DataGridTextColumn Header="PID" Binding="{Binding PidText}" Width="96" FontFamily="{StaticResource MonoFont}" SortMemberPath="FirstPid">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="FlowDirection" Value="LeftToRight"/>
+                                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
 
-                                        <DataGridTextColumn Header="CPU" Binding="{Binding CpuText}" Width="74" FontFamily="{StaticResource MonoFont}" SortMemberPath="CpuPercent"/>
+                                        <DataGridTextColumn Header="CPU" Binding="{Binding CpuText}" Width="70" FontFamily="{StaticResource MonoFont}" SortMemberPath="CpuPercent">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="FlowDirection" Value="LeftToRight"/>
+                                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
 
                                         <!-- 内存占用 + 极细占比微条 -->
-                                        <DataGridTemplateColumn Header="物理内存" Width="116" SortMemberPath="MemoryBytes">
+                                        <DataGridTemplateColumn Header="物理内存" Width="122" SortMemberPath="MemoryBytes">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding DisplayMemory}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Foreground="{DynamicResource TextBrush}"/>
+                                                        <TextBlock Text="{Binding DisplayMemory}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Foreground="{DynamicResource TextBrush}" FlowDirection="LeftToRight"/>
                                                         <Grid Height="2.5" Margin="0,3,10,0">
                                                             <Border Background="{DynamicResource LineSubtleBrush}" CornerRadius="1.5"/>
                                                             <Border Background="{DynamicResource AccentBrush}" CornerRadius="1.5" HorizontalAlignment="Left" Width="{Binding MemoryBarWidth}"/>
@@ -532,7 +566,7 @@
                                         </DataGridTemplateColumn>
 
                                         <!-- 语义状态胶囊 -->
-                                        <DataGridTemplateColumn Header="保护状态" Width="116" SortMemberPath="KindOrder">
+                                        <DataGridTemplateColumn Header="保护状态" Width="138" SortMemberPath="KindOrder">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Border Style="{StaticResource StatusPillBorder}" VerticalAlignment="Center">
@@ -545,7 +579,7 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
 
-                                        <DataGridTemplateColumn Header="操作" Width="106">
+                                        <DataGridTemplateColumn Header="操作" Width="126">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button Uid="RowKillBtn" Tag="{Binding}" Content="{DynamicResource Str_BtnRowKill}" Style="{StaticResource BtnRowKill}" HorizontalAlignment="Left" ToolTip="{DynamicResource Str_TipRowKill}"/>
@@ -596,7 +630,7 @@
                                     <Grid Margin="0,0,0,12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="244"/>
+                                            <ColumnDefinition Width="264"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                                             <TextBlock Text="{DynamicResource Str_OptKillModeTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
@@ -614,7 +648,7 @@
                                     <Grid Margin="0,0,0,12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="244"/>
+                                            <ColumnDefinition Width="264"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                                             <TextBlock Text="{DynamicResource Str_OptGracefulWaitTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
@@ -683,18 +717,18 @@
                                     <Grid Margin="0,0,0,12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="244"/>
+                                            <ColumnDefinition Width="264"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                                             <TextBlock Text="{DynamicResource Str_OptHotkeyPresetTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
                                             <TextBlock Text="{DynamicResource Str_OptHotkeyPresetSub}" FontSize="11.5" Foreground="{DynamicResource SubTextBrush}" Margin="0,2,0,0"/>
                                         </StackPanel>
                                         <ComboBox x:Name="CmbHotkeyPreset" Grid.Column="1" VerticalAlignment="Center">
-                                            <ComboBoxItem Content="Ctrl + Alt + Shift + F12" Tag="Ctrl+Alt+Shift+F12"/>
-                                            <ComboBoxItem Content="Ctrl + Alt + F12" Tag="Ctrl+Alt+F12"/>
-                                            <ComboBoxItem Content="Ctrl + Shift + F12" Tag="Ctrl+Shift+F12"/>
-                                            <ComboBoxItem Content="Ctrl + Alt + End" Tag="Ctrl+Alt+End"/>
-                                            <ComboBoxItem Content="Alt + Shift + Q" Tag="Alt+Shift+Q"/>
+                                            <ComboBoxItem Content="Ctrl + Alt + Shift + F12" Tag="Ctrl+Alt+Shift+F12" FlowDirection="LeftToRight"/>
+                                            <ComboBoxItem Content="Ctrl + Alt + F12" Tag="Ctrl+Alt+F12" FlowDirection="LeftToRight"/>
+                                            <ComboBoxItem Content="Ctrl + Shift + F12" Tag="Ctrl+Shift+F12" FlowDirection="LeftToRight"/>
+                                            <ComboBoxItem Content="Ctrl + Alt + End" Tag="Ctrl+Alt+End" FlowDirection="LeftToRight"/>
+                                            <ComboBoxItem Content="Alt + Shift + Q" Tag="Alt+Shift+Q" FlowDirection="LeftToRight"/>
                                         </ComboBox>
                                     </Grid>
 
@@ -723,17 +757,13 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="244"/>
+                                            <ColumnDefinition Width="264"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                                             <TextBlock Text="{DynamicResource Str_OptLanguageTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
                                             <TextBlock Text="{DynamicResource Str_OptLanguageSub}" FontSize="11.5" Foreground="{DynamicResource SubTextBrush}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <ComboBox x:Name="CmbLanguage" Grid.Column="1" VerticalAlignment="Center">
-                                            <ComboBoxItem Content="{DynamicResource Str_LangSystem}" Tag="System"/>
-                                            <ComboBoxItem Content="{DynamicResource Str_LangZh}" Tag="zh"/>
-                                            <ComboBoxItem Content="{DynamicResource Str_LangEn}" Tag="en"/>
-                                        </ComboBox>
+                                        <ComboBox x:Name="CmbLanguage" Grid.Column="1" VerticalAlignment="Center" MaxDropDownHeight="360"/>
                                     </Grid>
                                 </StackPanel>
                             </Border>
@@ -763,7 +793,7 @@
                                     <Grid Margin="0,0,0,9">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="196"/>
+                                            <ColumnDefinition Width="214"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{DynamicResource Str_OptShutdownPreAction}" FontSize="12.5" Foreground="{DynamicResource SubTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                         <ComboBox x:Name="CmbShutdownPreAction" Grid.Column="1" Height="30">
@@ -777,7 +807,7 @@
                                     <Grid Margin="0,0,0,9">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="196"/>
+                                            <ColumnDefinition Width="214"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{DynamicResource Str_OptShutdownCountdown}" FontSize="12.5" Foreground="{DynamicResource SubTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                         <ComboBox x:Name="CmbShutdownCountdown" Grid.Column="1" Height="30">
@@ -791,7 +821,7 @@
                                     <Grid Margin="0,0,0,9">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="196"/>
+                                            <ColumnDefinition Width="214"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{DynamicResource Str_OptShutdownWait}" FontSize="12.5" Foreground="{DynamicResource SubTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                         <ComboBox x:Name="CmbShutdownWaitMs" Grid.Column="1" Height="30">
@@ -821,7 +851,7 @@
                                     <Grid Margin="0,0,0,9">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="196"/>
+                                            <ColumnDefinition Width="214"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{DynamicResource Str_OptDeepKillMode}" FontSize="12.5" Foreground="{DynamicResource SubTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                         <ComboBox x:Name="CmbDeepKillMode" Grid.Column="1" Height="30">
@@ -913,8 +943,8 @@
                                             </DataGridTemplateColumn.CellTemplate>
                                         </DataGridTemplateColumn>
                                         <DataGridTextColumn Header="备注说明" Binding="{Binding Note}" Width="*"/>
-                                        <DataGridTextColumn Header="当前状态" Binding="{Binding MatchText}" Width="130"/>
-                                        <DataGridTemplateColumn Header="操作" Width="148">
+                                        <DataGridTextColumn Header="当前状态" Binding="{Binding MatchText}" Width="140"/>
+                                        <DataGridTemplateColumn Header="操作" Width="168">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal">
@@ -992,7 +1022,7 @@
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridTemplateColumn Header="操作" Width="206">
+                                    <DataGridTemplateColumn Header="操作" Width="226">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -1063,8 +1093,8 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn Header="备注用途" Binding="{Binding Note}" Width="*"/>
-                                <DataGridTextColumn Header="运行匹配" Binding="{Binding MatchText}" Width="130"/>
-                                <DataGridTemplateColumn Header="操作" Width="148">
+                                <DataGridTextColumn Header="运行匹配" Binding="{Binding MatchText}" Width="140"/>
+                                <DataGridTemplateColumn Header="操作" Width="168">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
@@ -1156,8 +1186,8 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn Header="用途说明" Binding="{Binding Note}" Width="*"/>
-                                <DataGridTextColumn Header="运行匹配" Binding="{Binding MatchText}" Width="128"/>
-                                <DataGridTemplateColumn Header="操作" Width="148">
+                                <DataGridTextColumn Header="运行匹配" Binding="{Binding MatchText}" Width="140"/>
+                                <DataGridTemplateColumn Header="操作" Width="168">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">

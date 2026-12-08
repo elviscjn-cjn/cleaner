@@ -31,11 +31,11 @@ cleaner is een lichtgewicht taakbeheerder voor Windows, geschreven in C# en WPF.
 
 | Hoofdvenster (donker) | Hoofdvenster (licht) |
 | :---: | :---: |
-| ![Hoofdvenster donker](images/main-dark.png) | ![Hoofdvenster licht](images/main-light.png) |
+| ![Hoofdvenster donker](images/main-nl.png) | ![Hoofdvenster licht](images/main-light-nl.png) |
 
-| Engelse interface | Dialoogvenster voor opschonen en afsluiten | Systeemvakmenu |
-| :---: | :---: | :---: |
-| ![Engelse interface](images/main-en.png) | ![Dialoogvenster voor afsluiten](images/power-dialog.png) | ![Systeemvakmenu](images/tray-menu.png) |
+| Dialoogvenster voor opschonen en afsluiten | Systeemvakmenu |
+| :---: | :---: |
+| ![Dialoogvenster voor afsluiten](images/power-dialog-nl.png) | ![Systeemvakmenu](images/tray-menu-nl.png) |
 
 ## Functies
 
@@ -48,7 +48,7 @@ cleaner is een lichtgewicht taakbeheerder voor Windows, geschreven in C# en WPF.
   - De whitelist, diepe behoudslijst en kern-systeembescherming ondersteunen de jokertekens `*` en `?`, afzonderlijk in- en uitschakelen van regels, importeren door naar `.exe`-bestanden te bladeren, bewerken via dubbelklikken, in bulk verwijderen en standaardwaarden herstellen. Wijzigingen worden direct gesynchroniseerd met de `.txt`-bestanden in dezelfde map.
   - 11 kritieke anti-BSOD-kernprocessen (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm` en `cleaner` zelf) zijn vast vergrendeld door de kernbeveiliging en worden in geen enkele modus beëindigd.
 - **Systeemvak, globale sneltoetsen en bureaubladmenu**: Ondersteunt minimaliseren naar het systeemvak bij sluiten, stil automatisch starten naar het systeemvak bij aanmelden, 5 selecteerbare globale sneltoetsen voor opschonen met één klik en een snelkoppeling voor "Grondige opschoning" in het contextmenu van het Windows-bureaublad.
-- **Lichtgewicht en animaties**: Pauzeert automatisch het vernieuwen en animaties en geeft inactief geheugen vrij zodra het venster wordt geminimaliseerd of naar het systeemvak wordt verborgen; bevat een ingebouwd donker en licht thema (vloeiend schakelen met `Ctrl+T`, volgt standaard het systeemthema) en een tweetalige interface in Vereenvoudigd Chinees en Engels (volgt standaard de systeemtaal en kan in de instellingen worden gewijzigd en opgeslagen in `cleaner.ini`).
+- **Lichtgewicht en animaties**: Pauzeert automatisch het vernieuwen en animaties en geeft inactief geheugen vrij zodra het venster wordt geminimaliseerd of naar het systeemvak wordt verborgen; bevat een ingebouwd donker en licht thema (vloeiend schakelen met `Ctrl+T`, volgt standaard het systeemthema) en een interface in 20 talen met RTL-ondersteuning voor Arabisch (volgt standaard de systeemtaal en kan in de instellingen worden gewijzigd en opgeslagen in `cleaner.ini`).
 
 ### Opdrachtregelparameters
 
@@ -58,7 +58,7 @@ cleaner is een lichtgewicht taakbeheerder voor Windows, geschreven in C# en WPF.
 | `--deepclean` / `--deep` | Voert grondige opschoning uit zonder gebruikersinterface |
 | `--autostart` / `--tray` | Start direct stil op in het systeemvak |
 | `--theme Light\|Dark` | Gebruikt tijdelijk het lichte of donkere thema |
-| `--lang zh\|en` | Gebruikt tijdelijk de Chinese of Engelse interface |
+| `--lang <code>` | Stelt tijdelijk de interfacetaal in (20 taalcodes ondersteund, bijv. `nl`, `en`, `ja`, `ar`) |
 
 ## Compileren
 

@@ -31,11 +31,11 @@ cleaner 是用 C# 和 WPF 编写的轻量级 Windows 任务管理器。除了查
 
 | 主界面（深色） | 主界面（浅色） |
 | :---: | :---: |
-| ![主界面深色](docs/images/main-dark.png) | ![主界面浅色](docs/images/main-light.png) |
+| ![主界面深色](docs/images/main-zh-CN.png) | ![主界面浅色](docs/images/main-light-zh-CN.png) |
 
-| 英文界面 | 电源与清理对话框 | 托盘快捷菜单 |
-| :---: | :---: | :---: |
-| ![英文界面](docs/images/main-en.png) | ![电源对话框](docs/images/power-dialog.png) | ![托盘菜单](docs/images/tray-menu.png) |
+| 电源与清理对话框 | 托盘快捷菜单 |
+| :---: | :---: |
+| ![电源对话框](docs/images/power-dialog-zh-CN.png) | ![托盘菜单](docs/images/tray-menu-zh-CN.png) |
 
 ## 功能介绍
 
@@ -48,7 +48,7 @@ cleaner 是用 C# 和 WPF 编写的轻量级 Windows 任务管理器。除了查
   - 白名单、深度保留清单、系统核心保护均支持通配符 `*` 和 `?`，支持单条启停、浏览 `.exe` 导入、双击编辑、批量删除与恢复默认，修改实时同步到同目录的 `.txt` 文件。
   - 11 项防蓝屏核心进程（`system`、`idle`、`registry`、`smss`、`csrss`、`wininit`、`winlogon`、`services`、`lsass`、`dwm` 与 `cleaner` 自身）由内核锁固定保护，任何模式都不会结束它们。
 - **托盘、全局热键与桌面菜单**：支持关闭缩至托盘、开机静默启动到托盘、5 组可选的全局一键清理热键，以及在 Windows 桌面空白处右键菜单添加「深度清理」快捷入口。
-- **轻量化与动效**：窗口最小化或隐藏至托盘时自动暂停刷新与动画并回收闲置内存；内建深色与浅色主题（`Ctrl+T` 平滑切换，默认跟随系统）及简体中文/英文双语界面（默认跟随系统语言，可在设置中切换并保存至 `cleaner.ini`）。
+- **轻量化与动效**：窗口最小化或隐藏至托盘时自动暂停刷新与动画并回收闲置内存；内建深色与浅色主题（`Ctrl+T` 平滑切换，默认跟随系统）及 20 种语言界面（阿拉伯语支持从右到左 RTL 布局，默认跟随系统语言，可在设置中切换并保存至 `cleaner.ini`）。
 
 ### 命令行参数
 
@@ -58,7 +58,7 @@ cleaner 是用 C# 和 WPF 编写的轻量级 Windows 任务管理器。除了查
 | `--deepclean` / `--deep` | 无界面执行深度清理 |
 | `--autostart` / `--tray` | 启动后直接静默驻留托盘 |
 | `--theme Light\|Dark` | 临时指定浅色或深色主题 |
-| `--lang zh\|en` | 临时指定中文或英文界面 |
+| `--lang <code>` | 临时指定界面语言（支持 20 种语言代码，如 `zh-CN`、`en`、`ja`、`ar` 等） |
 
 ## 构建方法
 

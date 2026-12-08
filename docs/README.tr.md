@@ -31,11 +31,11 @@ cleaner, C# ve WPF ile yazılmış hafif bir Windows görev yöneticisidir. İş
 
 | Ana Pencere (Koyu) | Ana Pencere (Açık) |
 | :---: | :---: |
-| ![Ana Pencere Koyu](images/main-dark.png) | ![Ana Pencere Açık](images/main-light.png) |
+| ![Ana Pencere Koyu](images/main-tr.png) | ![Ana Pencere Açık](images/main-light-tr.png) |
 
-| İngilizce Arayüz | Güç ve Temizlik İletişim Kutusu | Sistem Tepsisi Kısayol Menüsü |
-| :---: | :---: | :---: |
-| ![İngilizce Arayüz](images/main-en.png) | ![Güç İletişim Kutusu](images/power-dialog.png) | ![Sistem Tepsisi Menüsü](images/tray-menu.png) |
+| Güç ve Temizlik İletişim Kutusu | Sistem Tepsisi Kısayol Menüsü |
+| :---: | :---: |
+| ![Güç İletişim Kutusu](images/power-dialog-tr.png) | ![Sistem Tepsisi Menüsü](images/tray-menu-tr.png) |
 
 ## Özellikler
 
@@ -48,7 +48,7 @@ cleaner, C# ve WPF ile yazılmış hafif bir Windows görev yöneticisidir. İş
   - Beyaz liste, derin koruma listesi ve çekirdek sistem koruması `*` ve `?` joker karakterlerini destekler; tek tek kural etkinleştirme/devre dışı bırakma, `.exe` dosyasına göz atarak içe aktarma, çift tıklayarak düzenleme, toplu silme ve varsayılanlara geri dönme imkânı sunar. Değişiklikler aynı dizindeki `.txt` dosyalarıyla gerçek zamanlı olarak eşitlenir.
   - Mavi ekranı (BSOD) önleyen 11 temel çekirdek işlem (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm` ve `cleaner` uygulamasının kendisi) sabit çekirdek kilidiyle korunur ve hiçbir modda sonlandırılmaz.
 - **Sistem Tepsisi, Genel Kısayol Tuşları ve Masaüstü Menüsü**: Kapatıldığında sistem tepsisine küçültme, sistem başlangıcında sessizce tepsiye açılma, 5 farklı seçilebilir genel tek tıkla temizlik kısayolu ve Windows masaüstündeki boş alana sağ tıklandığında açılan menüye "Derin Temizlik" kısayolu ekleme özelliklerini destekler.
-- **Hafiflik ve Animasyonlar**: Pencere simge durumuna küçültüldüğünde veya sistem tepsisine gizlendiğinde yenileme ve animasyonları otomatik olarak duraklatır ve kullanılmayan belleği geri kazanır; yerleşik koyu ve açık temalar (`Ctrl+T` ile akıcı geçiş, varsayılan olarak sistem temasını izler) ile Basitleştirilmiş Çince / İngilizce iki dilli arayüz içerir (varsayılan olarak sistem dilini izler, ayarlardan değiştirilip `cleaner.ini` dosyasına kaydedilebilir).
+- **Hafiflik ve Animasyonlar**: Pencere simge durumuna küçültüldüğünde veya sistem tepsisine gizlendiğinde yenileme ve animasyonları otomatik olarak duraklatır ve kullanılmayan belleği geri kazanır; yerleşik koyu ve açık temalar (`Ctrl+T` ile akıcı geçiş, varsayılan olarak sistem temasını izler) ile Arapça RTL destekli 20 dilli arayüz içerir (varsayılan olarak sistem dilini izler, ayarlardan değiştirilip `cleaner.ini` dosyasına kaydedilebilir).
 
 ### Komut Satırı Parametreleri
 
@@ -58,7 +58,7 @@ cleaner, C# ve WPF ile yazılmış hafif bir Windows görev yöneticisidir. İş
 | `--deepclean` / `--deep` | Arayüz göstermeden derin temizlik yapar |
 | `--autostart` / `--tray` | Başlatıldıktan sonra doğrudan sistem tepsisine sessizce yerleşir |
 | `--theme Light\|Dark` | Geçici olarak açık veya koyu temayı belirler |
-| `--lang zh\|en` | Geçici olarak Çince veya İngilizce arayüzü belirler |
+| `--lang <code>` | Geçici olarak arayüz dilini belirler (20 dil kodu desteklenir, ör. `tr`, `en`, `ja`, `ar`) |
 
 ## Derleme
 

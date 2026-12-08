@@ -31,11 +31,11 @@ cleaner est un gestionnaire des tâches Windows léger écrit en C# et WPF. En p
 
 | Fenêtre principale (sombre) | Fenêtre principale (clair) |
 | :---: | :---: |
-| ![Fenêtre principale sombre](images/main-dark.png) | ![Fenêtre principale clair](images/main-light.png) |
+| ![Fenêtre principale sombre](images/main-fr.png) | ![Fenêtre principale clair](images/main-light-fr.png) |
 
-| Interface en anglais | Boîte de dialogue Alimentation et nettoyage | Menu rapide de la zone de notification |
-| :---: | :---: | :---: |
-| ![Interface en anglais](images/main-en.png) | ![Boîte de dialogue Alimentation](images/power-dialog.png) | ![Menu de la zone de notification](images/tray-menu.png) |
+| Boîte de dialogue Alimentation et nettoyage | Menu rapide de la zone de notification |
+| :---: | :---: |
+| ![Boîte de dialogue Alimentation](images/power-dialog-fr.png) | ![Menu de la zone de notification](images/tray-menu-fr.png) |
 
 ## Fonctionnalités
 
@@ -48,7 +48,7 @@ cleaner est un gestionnaire des tâches Windows léger écrit en C# et WPF. En p
   - La liste blanche, la liste de conservation en profondeur et la protection système centrale prennent toutes en charge les caractères génériques `*` et `?`, l'activation/désactivation individuelle, l'importation en parcourant les fichiers `.exe`, l'édition par double-clic, la suppression par lot et la restauration des valeurs par défaut, avec synchronisation en temps réel vers les fichiers `.txt` du même dossier.
   - 11 processus système critiques anti-écran bleu (`system`, `idle`, `registry`, `smss`, `csrss`, `wininit`, `winlogon`, `services`, `lsass`, `dwm` et `cleaner` lui-même) sont verrouillés de façon permanente par une protection noyau et ne sont jamais terminés, quel que soit le mode.
 - **Zone de notification, raccourcis globaux et menu du bureau** : prend en charge la réduction dans la zone de notification à la fermeture, le démarrage silencieux dans la zone de notification à l'ouverture de session Windows, 5 raccourcis clavier globaux au choix pour le nettoyage en un clic, ainsi que l'ajout d'un raccourci « Nettoyage en profondeur » dans le menu contextuel d'un espace vide du bureau Windows.
-- **Légèreté et animations** : lorsque la fenêtre est réduite ou masquée dans la zone de notification, l'actualisation et les animations se mettent automatiquement en pause et la mémoire inactive est récupérée ; inclut des thèmes sombre et clair intégrés (`Ctrl+T` pour une transition fluide, suit le système par défaut) ainsi qu'une interface bilingue en chinois simplifié et en anglais (suit la langue du système par défaut, modifiable dans les paramètres et enregistrée dans `cleaner.ini`).
+- **Légèreté et animations** : lorsque la fenêtre est réduite ou masquée dans la zone de notification, l'actualisation et les animations se mettent automatiquement en pause et la mémoire inactive est récupérée ; inclut des thèmes sombre et clair intégrés (`Ctrl+T` pour une transition fluide, suit le système par défaut) ainsi qu'une interface en 20 langues avec prise en charge RTL pour l'arabe (suit la langue du système par défaut, modifiable dans les paramètres et enregistrée dans `cleaner.ini`).
 
 ### Paramètres de ligne de commande
 
@@ -58,7 +58,7 @@ cleaner est un gestionnaire des tâches Windows léger écrit en C# et WPF. En p
 | `--deepclean` / `--deep` | Exécute un nettoyage en profondeur sans interface |
 | `--autostart` / `--tray` | Démarre silencieusement directement dans la zone de notification |
 | `--theme Light\|Dark` | Force temporairement le thème clair ou sombre |
-| `--lang zh\|en` | Force temporairement l'interface en chinois ou en anglais |
+| `--lang <code>` | Force temporairement la langue de l'interface (20 codes pris en charge, ex. `fr`, `en`, `ja`, `ar`) |
 
 ## Compilation
 

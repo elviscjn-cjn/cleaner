@@ -1,72 +1,337 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Text;
 using System.Windows;
+using System.Windows.Media;
 
 namespace Cleaner
 {
     /// <summary>
-    /// 集中管理中英文双语界面资源，支持默认跟随系统语言与运行时热切换。
-    /// Centralized Chinese/English UI string resources with system-locale default and live switching.
+    /// 支持的界面语言元数据。
+    /// Metadata for a supported UI language.
+    /// </summary>
+    public sealed class LanguageInfo
+    {
+        public string Code { get; private set; }
+        public string NativeName { get; private set; }
+        public bool IsRtl { get; private set; }
+
+        public LanguageInfo(string code, string nativeName, bool isRtl)
+        {
+            Code = code;
+            NativeName = nativeName;
+            IsRtl = isRtl;
+        }
+    }
+
+    /// <summary>
+    /// 集中管理 20 种语言的界面资源，支持系统语言自动检测、运行时热切换、RTL 布局与英文兜底回退。
+    /// Centralized 20-language UI localization with system locale detection, live switching, RTL support, and English fallback.
     /// </summary>
     public static class Loc
     {
-        private static bool _isEnglish;
+        public static readonly LanguageInfo[] SupportedLanguages = new LanguageInfo[]
+        {
+            new LanguageInfo("zh-CN", "简体中文", false),
+            new LanguageInfo("en", "English", false),
+            new LanguageInfo("zh-TW", "繁體中文", false),
+            new LanguageInfo("ja", "日本語", false),
+            new LanguageInfo("ko", "한국어", false),
+            new LanguageInfo("es", "Español", false),
+            new LanguageInfo("fr", "Français", false),
+            new LanguageInfo("de", "Deutsch", false),
+            new LanguageInfo("ru", "Русский", false),
+            new LanguageInfo("pt", "Português", false),
+            new LanguageInfo("it", "Italiano", false),
+            new LanguageInfo("ar", "العربية", true),
+            new LanguageInfo("hi", "हिन्दी", false),
+            new LanguageInfo("id", "Bahasa Indonesia", false),
+            new LanguageInfo("vi", "Tiếng Việt", false),
+            new LanguageInfo("th", "ไทย", false),
+            new LanguageInfo("tr", "Türkçe", false),
+            new LanguageInfo("pl", "Polski", false),
+            new LanguageInfo("nl", "Nederlands", false),
+            new LanguageInfo("uk", "Українська", false)
+        };
+
+        private static readonly Dictionary<string, Dictionary<string, string>> _tableCache =
+            new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+
+        private static string _currentCode = "en";
+        private static Dictionary<string, string> _currentTable = En;
+
+        public static string CurrentCode
+        {
+            get { return _currentCode; }
+        }
 
         public static bool IsEnglish
         {
-            get { return _isEnglish; }
+            get { return string.Equals(_currentCode, "en", StringComparison.OrdinalIgnoreCase); }
         }
 
-        public static bool ResolveIsEnglish(string langSetting)
+        public static bool IsRtl
         {
-            if (string.Equals(langSetting, "en", StringComparison.OrdinalIgnoreCase)) return true;
-            if (string.Equals(langSetting, "zh", StringComparison.OrdinalIgnoreCase)) return false;
+            get { return string.Equals(_currentCode, "ar", StringComparison.OrdinalIgnoreCase); }
+        }
+
+        public static FlowDirection CurrentFlowDirection
+        {
+            get { return IsRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight; }
+        }
+
+        /// <summary>
+        /// 将配置值或系统区域标识规范化为 20 种受支持语言代码之一；无法匹配时返回 null。
+        /// </summary>
+        public static string NormalizeLanguageCode(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return null;
+            string s = raw.Trim().Replace('_', '-');
+            if (s.Equals("System", StringComparison.OrdinalIgnoreCase) ||
+                s.Equals("Auto", StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            // 精确匹配
+            for (int i = 0; i < SupportedLanguages.Length; i++)
+            {
+                if (SupportedLanguages[i].Code.Equals(s, StringComparison.OrdinalIgnoreCase))
+                    return SupportedLanguages[i].Code;
+            }
+
+            string lower = s.ToLowerInvariant();
+
+            // 中文变体细分（兼容旧配置 "zh" 以及繁/简区域标签）
+            if (lower == "zh" || lower == "zh-cn" || lower == "zh-sg" || lower == "zh-chs" ||
+                lower == "zh-hans" || lower.StartsWith("zh-hans-", StringComparison.Ordinal))
+            {
+                return "zh-CN";
+            }
+            if (lower == "zh-tw" || lower == "zh-hk" || lower == "zh-mo" || lower == "zh-cht" ||
+                lower == "zh-hant" || lower.StartsWith("zh-hant-", StringComparison.Ordinal))
+            {
+                return "zh-TW";
+            }
+
+            // 印尼语旧代码兼容
+            if (lower == "in" || lower.StartsWith("in-", StringComparison.Ordinal))
+            {
+                return "id";
+            }
+
+            // 主语言前缀匹配（如 ja-JP -> ja, pt-BR -> pt, ar-SA -> ar, de-AT -> de）
+            int dash = lower.IndexOf('-');
+            string prefix = dash > 0 ? lower.Substring(0, dash) : lower;
+            for (int i = 0; i < SupportedLanguages.Length; i++)
+            {
+                if (SupportedLanguages[i].Code.Equals(prefix, StringComparison.OrdinalIgnoreCase))
+                    return SupportedLanguages[i].Code;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 解析最终生效的语言代码：为 System/Auto/空 时跟随系统语言，不在 20 种列表内则回退到 en；
+        /// 显式指定了不在列表内的语言代码时也直接回退到 en。
+        /// </summary>
+        public static string ResolveLanguageCode(string langSetting)
+        {
+            if (string.IsNullOrWhiteSpace(langSetting) ||
+                langSetting.Trim().Equals("System", StringComparison.OrdinalIgnoreCase) ||
+                langSetting.Trim().Equals("Auto", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    string sysName = CultureInfo.CurrentUICulture.Name;
+                    string sysCode = NormalizeLanguageCode(sysName);
+                    if (!string.IsNullOrEmpty(sysCode)) return sysCode;
+                }
+                catch { }
+                return "en";
+            }
+
+            string explicitCode = NormalizeLanguageCode(langSetting);
+            return string.IsNullOrEmpty(explicitCode) ? "en" : explicitCode;
+        }
+
+        /// <summary>
+        /// 规范化保存在 cleaner.ini 中的语言配置值（"System" 或标准语言代码）。
+        /// </summary>
+        public static string NormalizeSettingValue(string langSetting)
+        {
+            if (string.IsNullOrWhiteSpace(langSetting) ||
+                langSetting.Trim().Equals("System", StringComparison.OrdinalIgnoreCase) ||
+                langSetting.Trim().Equals("Auto", StringComparison.OrdinalIgnoreCase))
+            {
+                return "System";
+            }
+            string code = NormalizeLanguageCode(langSetting);
+            return string.IsNullOrEmpty(code) ? "System" : code;
+        }
+
+        private static Dictionary<string, string> LoadTable(string code)
+        {
+            if (string.Equals(code, "zh-CN", StringComparison.OrdinalIgnoreCase)) return Zh;
+            if (string.Equals(code, "en", StringComparison.OrdinalIgnoreCase)) return En;
+
+            Dictionary<string, string> cached;
+            if (_tableCache.TryGetValue(code, out cached)) return cached;
+
+            Dictionary<string, string> dict = new Dictionary<string, string>(StringComparer.Ordinal);
             try
             {
-                string name = CultureInfo.CurrentUICulture.Name;
-                if (!string.IsNullOrEmpty(name) && name.StartsWith("zh", StringComparison.OrdinalIgnoreCase))
-                    return false;
+                Assembly asm = Assembly.GetExecutingAssembly();
+                string resName = "locale_" + code + ".txt";
+                using (Stream s = asm.GetManifestResourceStream(resName))
+                {
+                    if (s != null)
+                    {
+                        using (StreamReader sr = new StreamReader(s, Encoding.UTF8, true))
+                        {
+                            string line;
+                            while ((line = sr.ReadLine()) != null)
+                            {
+                                if (line.Length == 0 || line[0] == '#') continue;
+                                int eq = line.IndexOf('=');
+                                if (eq <= 0) continue;
+                                string k = line.Substring(0, eq).Trim();
+                                if (k.Length == 0) continue;
+                                string rawVal = line.Substring(eq + 1);
+                                string val = UnescapeValue(rawVal).Replace("{APP}", AppInfo.Name);
+                                dict[k] = val;
+                            }
+                        }
+                    }
+                }
             }
             catch { }
-            return true;
+
+            _tableCache[code] = dict;
+            return dict;
+        }
+
+        private static string UnescapeValue(string s)
+        {
+            if (string.IsNullOrEmpty(s) || s.IndexOf('\\') < 0) return s;
+            StringBuilder sb = new StringBuilder(s.Length);
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c == '\\' && i + 1 < s.Length)
+                {
+                    char next = s[i + 1];
+                    if (next == 'n') { sb.Append('\n'); i++; continue; }
+                    if (next == 'r') { sb.Append('\r'); i++; continue; }
+                    if (next == 't') { sb.Append('\t'); i++; continue; }
+                    if (next == '\\') { sb.Append('\\'); i++; continue; }
+                }
+                sb.Append(c);
+            }
+            return sb.ToString();
+        }
+
+        private static string BuildFontChain(string code, bool isDisplay)
+        {
+            string segoe = isDisplay ? "Segoe UI Variable Display" : "Segoe UI Variable Text";
+            const string universalTail = "Segoe UI, Microsoft YaHei UI, Microsoft JhengHei UI, Yu Gothic UI, Malgun Gothic, Nirmala UI, Leelawadee UI, Tahoma";
+            switch (code)
+            {
+                case "zh-TW":
+                    return segoe + ", Microsoft JhengHei UI, Microsoft YaHei UI, " + universalTail;
+                case "ja":
+                    return segoe + ", Yu Gothic UI, Microsoft YaHei UI, " + universalTail;
+                case "ko":
+                    return segoe + ", Malgun Gothic, " + universalTail;
+                case "hi":
+                    return "Nirmala UI, " + segoe + ", " + universalTail;
+                case "th":
+                    return "Leelawadee UI, " + segoe + ", " + universalTail;
+                case "ar":
+                    return "Segoe UI, Tahoma, " + segoe + ", " + universalTail;
+                default:
+                    return segoe + ", " + universalTail;
+            }
         }
 
         public static void Apply(string langSetting)
         {
-            _isEnglish = ResolveIsEnglish(langSetting);
+            _currentCode = ResolveLanguageCode(langSetting);
+            _currentTable = LoadTable(_currentCode);
+
             Application app = Application.Current;
             if (app == null) return;
             ResourceDictionary res = app.Resources;
-            Dictionary<string, string> table = _isEnglish ? En : Zh;
-            foreach (KeyValuePair<string, string> kv in table)
+
+            // 先用英文兜底写入全部字符串，避免任何缺失键变成空白或 key 名
+            foreach (KeyValuePair<string, string> kv in En)
             {
                 res["Str_" + kv.Key] = kv.Value;
             }
+
+            if (_currentTable != null && _currentTable != En)
+            {
+                foreach (KeyValuePair<string, string> kv in _currentTable)
+                {
+                    if (!string.IsNullOrEmpty(kv.Value))
+                    {
+                        res["Str_" + kv.Key] = kv.Value;
+                    }
+                }
+            }
+
+            // 同步 RTL 方向、方向图标与多脚本原生字体回退链
+            res["AppFlowDirection"] = CurrentFlowDirection;
+            res["GlyphChevron"] = IsRtl ? "\uE76B" : "\uE76C";
+            res["AppFont"] = new FontFamily(BuildFontChain(_currentCode, false));
+            res["DisplayFont"] = new FontFamily(BuildFontChain(_currentCode, true));
         }
 
         public static string T(string key)
         {
-            Dictionary<string, string> table = _isEnglish ? En : Zh;
+            if (string.IsNullOrEmpty(key)) return "";
             string val;
-            if (table.TryGetValue(key, out val)) return val;
-            if (Zh.TryGetValue(key, out val)) return val;
+            if (_currentTable != null && _currentTable.TryGetValue(key, out val) && !string.IsNullOrEmpty(val))
+                return val;
+            if (En.TryGetValue(key, out val) && !string.IsNullOrEmpty(val))
+                return val;
+            if (Zh.TryGetValue(key, out val) && !string.IsNullOrEmpty(val))
+                return val;
             return key;
         }
 
         public static string F(string key, params object[] args)
         {
-            return string.Format(T(key), args);
+            string fmt = T(key);
+            try
+            {
+                return string.Format(fmt, args);
+            }
+            catch
+            {
+                string enFmt;
+                if (En.TryGetValue(key, out enFmt))
+                {
+                    try { return string.Format(enFmt, args); } catch { }
+                }
+                return fmt;
+            }
         }
 
         public static string GetKernelLockedNote(string procName)
         {
             if (string.IsNullOrEmpty(procName)) return T("KernelNoteDefault");
-            string key = "KernelNote_" + procName.ToLowerInvariant();
-            Dictionary<string, string> table = _isEnglish ? En : Zh;
-            string val;
-            if (table.TryGetValue(key, out val)) return val;
             if (procName.Equals(AppInfo.Name, StringComparison.OrdinalIgnoreCase)) return UiText.SelfProtectNote;
+            string key = "KernelNote_" + procName.ToLowerInvariant();
+            string val;
+            if (_currentTable != null && _currentTable.TryGetValue(key, out val) && !string.IsNullOrEmpty(val))
+                return val;
+            if (En.TryGetValue(key, out val) && !string.IsNullOrEmpty(val))
+                return val;
             return T("KernelNoteDefault");
         }
 
@@ -510,7 +775,19 @@ namespace Cleaner
             { "KernelNote_winlogon", "Windows 登录管理器（内核锁）" },
             { "KernelNote_services", "服务控制管理器（内核锁）" },
             { "KernelNote_lsass", "本地安全认证子系统（内核锁）" },
-            { "KernelNote_dwm", "桌面窗口管理器 DWM（内核锁）" }
+            { "KernelNote_dwm", "桌面窗口管理器 DWM（内核锁）" },
+
+            // 演示模式示例窗口标题（全虚构，不含真实数据）
+            { "DemoTitleBrowser", "项目文档与发行说明 — Demo Browser" },
+            { "DemoTitleEditor", "cleaner 工作区 — Demo Editor" },
+            { "DemoTitleStudio", "剪辑草稿 04 — Demo Studio" },
+            { "DemoTitleChat", "通用频道 — Example Chat" },
+            { "DemoTitleMusic", "专注歌单 — Demo Music" },
+            { "DemoTitleNotes", "本周清单 — Demo Notes" },
+            { "DemoTitleSync", "云同步 · 已是最新" },
+            { "DemoTitleCapture", "托盘待命中" },
+            { "DemoTitleExplorer", "桌面外壳" },
+            { "DemoTitleDwm", "桌面窗口管理器" }
         };
 
         private static readonly Dictionary<string, string> En = new Dictionary<string, string>(StringComparer.Ordinal)
@@ -953,7 +1230,19 @@ namespace Cleaner
             { "KernelNote_winlogon", "Windows Logon Application (kernel-locked)" },
             { "KernelNote_services", "Service Control Manager (kernel-locked)" },
             { "KernelNote_lsass", "Local Security Authority Subsystem (kernel-locked)" },
-            { "KernelNote_dwm", "Desktop Window Manager (kernel-locked)" }
+            { "KernelNote_dwm", "Desktop Window Manager (kernel-locked)" },
+
+            // Demo mode synthetic window titles (purely fictional, no real user data)
+            { "DemoTitleBrowser", "Release Notes & Docs — Demo Browser" },
+            { "DemoTitleEditor", "cleaner-workspace — Demo Editor" },
+            { "DemoTitleStudio", "Timeline_Draft_04 — Demo Studio" },
+            { "DemoTitleChat", "General Channel — Example Chat" },
+            { "DemoTitleMusic", "Focus Playlist — Demo Music" },
+            { "DemoTitleNotes", "Weekly Checklist — Demo Notes" },
+            { "DemoTitleSync", "Cloud Sync · Up to date" },
+            { "DemoTitleCapture", "Tray Ready" },
+            { "DemoTitleExplorer", "Desktop Shell" },
+            { "DemoTitleDwm", "Desktop Window Manager" }
         };
     }
 }

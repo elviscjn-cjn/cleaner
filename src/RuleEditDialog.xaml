@@ -9,7 +9,8 @@
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner"
-        FontFamily="{StaticResource AppFont}"
+        FontFamily="{DynamicResource AppFont}"
+        FlowDirection="{DynamicResource AppFlowDirection}"
         TextOptions.TextFormattingMode="Display"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
@@ -30,7 +31,7 @@
             <StackPanel>
                 <Grid x:Name="HeaderGrid" Margin="0,0,0,14" Background="Transparent">
                     <StackPanel>
-                        <TextBlock x:Name="TxtEditTitle" Text="{DynamicResource Str_EditRuleTitleDefault}" FontFamily="{StaticResource DisplayFont}" FontSize="15.5" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
+                        <TextBlock x:Name="TxtEditTitle" Text="{DynamicResource Str_EditRuleTitleDefault}" FontFamily="{DynamicResource DisplayFont}" FontSize="15.5" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
                         <TextBlock x:Name="TxtEditSub" Text="{DynamicResource Str_EditRuleSubDefault}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
                     <Button x:Name="BtnCloseEdit" Style="{StaticResource BtnIcon}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-4,0">
@@ -39,17 +40,17 @@
                 </Grid>
 
                 <TextBlock x:Name="LblField1" Text="{DynamicResource Str_EditField1Rule}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SubTextBrush}" Margin="0,0,0,5"/>
-                <TextBox x:Name="TxtField1" Height="34" Margin="0,0,0,12" FontFamily="{StaticResource MonoFont}"/>
+                <TextBox x:Name="TxtField1" Height="34" Margin="0,0,0,12" FontFamily="{StaticResource MonoFont}" FlowDirection="LeftToRight"/>
 
                 <TextBlock x:Name="LblField2" Text="{DynamicResource Str_EditField2Note}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SubTextBrush}" Margin="0,0,0,5"/>
                 <TextBox x:Name="TxtField2" Height="34" Margin="0,0,0,12"/>
 
                 <StackPanel x:Name="PanelExtraFields" Visibility="Collapsed">
                     <TextBlock x:Name="LblField3" Text="{DynamicResource Str_EditField3Path}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SubTextBrush}" Margin="0,0,0,5"/>
-                    <TextBox x:Name="TxtField3" Height="34" Margin="0,0,0,12" FontFamily="{StaticResource MonoFont}"/>
+                    <TextBox x:Name="TxtField3" Height="34" Margin="0,0,0,12" FontFamily="{StaticResource MonoFont}" FlowDirection="LeftToRight"/>
 
                     <TextBlock x:Name="LblField4" Text="{DynamicResource Str_EditField4Args}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SubTextBrush}" Margin="0,0,0,5"/>
-                    <TextBox x:Name="TxtField4" Height="34" Margin="0,0,0,12" FontFamily="{StaticResource MonoFont}"/>
+                    <TextBox x:Name="TxtField4" Height="34" Margin="0,0,0,12" FontFamily="{StaticResource MonoFont}" FlowDirection="LeftToRight"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
