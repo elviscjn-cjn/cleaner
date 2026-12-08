@@ -1,0 +1,35 @@
+# ---- Build output ----
+/*.exe
+*.pdb
+src/snap_err.txt
+
+# ---- Personal runtime data (created next to the exe; contains your app list, paths, settings) ----
+/白名单.txt
+/深度保留名单.txt
+/系统保护名单.txt
+/常驻恢复清单.txt
+/cleaner.ini
+/cleaner-error.log
+# legacy names from before the rename
+/清理管家配置.ini
+/启动错误日志.txt
+*.log
+
+# ---- Screenshots of a real desktop (process lists, window titles) ----
+src/snap_*.png
+
+# ---- Unused large logo design drafts ----
+/src/app_logo_original_blue.png
+/src/logo_preview.png
+
+# ---- Local backups ----
+/backups/
+
+# ---- Editor / OS ----
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini
+
+# ---- Local task notes ----

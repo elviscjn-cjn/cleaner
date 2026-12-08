@@ -1,0 +1,5 @@
+# 常驻软件恢复清单 (制表符分隔: 启用	名称	进程名	路径	启动参数	是否UWP)
+# 示例文件：复制到 cleaner.exe 同目录并改名为「常驻恢复清单.txt」，或直接在界面中添加。
+# 各列之间必须是 Tab 制表符。路径可以是 exe 完整路径，或 UWP 应用的 shell:AppsFolder\<AUMID>。
+1	记事本	notepad	C:\Windows\System32\notepad.exe		0
+0	计算器	CalculatorApp	shell:AppsFolder\Microsoft.WindowsCalculator_8wekyb3d8bbwe!App		1
